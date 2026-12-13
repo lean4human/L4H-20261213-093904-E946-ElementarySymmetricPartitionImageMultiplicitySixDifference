@@ -12,21 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "8717bc6d692b00300ca4c56b064a7c441ce3fc52f7827d61eab55b4748838123",
-      "source": {
-        "revision": "42b4bf30ceee3a09c2d7b83a74a61773944f8770",
-        "path": "README.md",
-        "sha256": "798cc5c5492f3fdb9c90030ea1382a5084e23ec9d6aa14c290056e0960626818",
-        "authors": [
-          "Cristina Ballantine",
-          "George Beck",
-          "Mircea Merca",
-          "Bruce E. Sagan"
-        ],
-        "locator": "Section Five, Conjecture Eighteen, third equality",
-        "prior_credit": "Ballantine, Beck, Merca, and Sagan stated this equality in the cited version of Elementary symmetric partitions. The elementary symmetric partition map was introduced by Ballantine, Beck, and Merca."
-      },
       "reading": {
         "en": {
           "statement": "For each nonnegative integer $t$, let $\\mathcal{P}(t)$ be the set of integer partitions of $t$ into positive parts, including the empty partition at $t=0$. Let $\\mathcal{P}_k(t)$ consist of those with at least $k$ parts. For $\\lambda\\in\\mathcal{P}_k(t)$, form a partition $\\operatorname{pre}_k(\\lambda)$ whose parts are all products $\\lambda_{i_1}\\cdots\\lambda_{i_k}$ with $1\\le i_1<\\cdots<i_k\\le \\ell(\\lambda)$, where $\\ell(\\lambda)$ is the number of parts. Each choice of positions contributes one part. Let $\\mathrm{ImP}_k(t)=\\{\\operatorname{pre}_k(\\lambda):\\lambda\\in\\mathcal{P}_k(t)\\}$ be the set of distinct resulting partitions.\n\nWrite $\\mathcal{P}[n,n+1]=\\mathcal{P}(n)\\sqcup\\mathcal{P}(n+1)$ and $\\mathrm{ImP}_k[n,n+1]=\\mathrm{ImP}_k(n)\\sqcup\\mathrm{ImP}_k(n+1)$, where $\\sqcup$ denotes disjoint union, with each term retaining its endpoint label. For a positive integer $i$ and a finite collection $S$ of partitions, let $m_i(S)=\\sum_{\\mu\\in S}m_i(\\mu)$, where $m_i(\\mu)$ counts occurrences of the part $i$ in $\\mu$. For an integer-valued sequence $f$, define $(\\Delta f)(t)=f(t+1)-f(t)$ and denote $r$ iterations by $\\Delta^r$.\n\nThe conjectured equality is\n$$\n\\left(\\Delta^{k-1}\\bigl(t\\mapsto m_6(\\mathrm{ImP}_k[t,t+1])\\bigr)\\right)(n)\n= m_3(\\mathcal{P}(n)) + m_6(\\mathcal{P}[n,n+1]).\n$$",
@@ -38,7 +23,46 @@
           "title": "初等对称分拆像中数值为六的部件的前向差分",
           "value": "该等式用普通整数分拆的部件重数表示相邻两个整数的初等对称分拆像中数值为六的部件总数的前向差分。结果与初等对称多项式的次数无关。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Weight zero has one ordinary partition, the empty partition. Images at weights below the degree are empty. For starting weights zero through two the difference accesses weights at most the degree plus two, below the minimum weight required for a product of six. The right-hand counts also vanish throughout this range.",
+        "correspondence": {
+          "conclusion": "Take the forward difference of order one less than the fixed degree on the sequence of image multiplicities of six. The right side adds the ordinary multiplicity of three at the first weight and the ordinary multiplicity of six over both weights.",
+          "correspondence": "The finite sets implement the paper's partition sets and image sets, the sum at consecutive endpoints implements disjoint union for multiplicities, and the integer recurrence takes the next value minus the current value in the weight variable.",
+          "definitions": "The target implements partitions as multisets of positive parts, elementary symmetric images as sets at each weight, multiplicities as sums of counts, and consecutive windows as sums over endpoint-labelled collections.",
+          "hypotheses": "The paper permits every nonnegative starting weight and every degree at least two. The natural-number binders and the lower bound on the degree impose exactly this domain.",
+          "reviewer": "site-review-PJgzIKemGRf7HwTY-0jX1yIVbc3VxKsOy7BQRButMn4",
+          "scope": "The target formalizes the original authors' single displayed third equality for every admissible weight and degree. The final prime-or-one restriction in the conjecture belongs to its sixth equality.",
+          "source_statement": "Section Five of the fixed arXiv version, Conjecture Eighteen, displays the multiplicity-six identity over two consecutive weights as its third equality."
+        },
+        "dependencies": "The definitions use Mathlib finite sets, lists, multisets, sums, and integer arithmetic. The target treats image membership by set semantics and assumes no injectivity result or other equality from the paper.",
+        "domains": "The starting weight, degree, parts, and difference order use natural numbers. Part selection starts at one, and counts and differences use integers so subtraction has its signed meaning.",
+        "evidence": {
+          "audit_sha256": "e4682e347b8ecd9598fcfb89f02ad0646489c9367e663801091004f927d8a24e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e422d9fbfb36b45669be8e9caae2a70484fa77f6d169ce094e70c4d06bb6d70d"
+        },
+        "nonvacuity": "The domain includes degree two and starting weight three. The window at three has no product equal to six, and the shifted window gets one from the partition of five into three and two. The ordinary partition of three with a single part gives one on the right.",
+        "preparer": "site-publication-42b4bf30ceee3a09c2d7b83a74a61773944f8770",
+        "reviewer": "site-review-PJgzIKemGRf7HwTY-0jX1yIVbc3VxKsOy7BQRButMn4",
+        "source_sha256": "798cc5c5492f3fdb9c90030ea1382a5084e23ec9d6aa14c290056e0960626818",
+        "target_digest": "8717bc6d692b00300ca4c56b064a7c441ce3fc52f7827d61eab55b4748838123"
+      },
+      "source": {
+        "authors": [
+          "Cristina Ballantine",
+          "George Beck",
+          "Mircea Merca",
+          "Bruce E. Sagan"
+        ],
+        "locator": "Section Five, Conjecture Eighteen, third equality",
+        "path": "README.md",
+        "prior_credit": "Ballantine, Beck, Merca, and Sagan stated this equality in the cited version of Elementary symmetric partitions. The elementary symmetric partition map was introduced by Ballantine, Beck, and Merca.",
+        "revision": "42b4bf30ceee3a09c2d7b83a74a61773944f8770",
+        "sha256": "798cc5c5492f3fdb9c90030ea1382a5084e23ec9d6aa14c290056e0960626818"
+      },
+      "state": "ready",
+      "target_digest": "8717bc6d692b00300ca4c56b064a7c441ce3fc52f7827d61eab55b4748838123"
     }
   }
 }

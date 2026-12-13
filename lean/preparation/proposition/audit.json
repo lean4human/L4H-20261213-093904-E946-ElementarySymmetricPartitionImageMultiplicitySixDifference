@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Starting weight zero and degree two are both admitted. Every valid degree gives a positive difference order.",
+      "clause": "domain",
+      "conclusion": "A single equality of integer expressions follows for every pair satisfying this domain and degree bound.",
+      "definitions": "The Lean natural-number binders model exactly the nonnegative integers, and the lower bound on the degree reproduces the source's degree restriction.",
+      "dependencies": "The domain uses natural-number order and subtraction. The degree bound ensures that subtracting one computes the intended order.",
+      "hypotheses": "The implication requires that the degree be at least two for every starting weight, including weights smaller than the degree.",
+      "nonvacuity": "Starting weight three and degree two satisfy the bounds and give an equality whose right-hand side is one.",
+      "quantifiers": "The opening line of Conjecture Eighteen ranges universally over all nonnegative starting weights and all degrees at least two.",
+      "scope_and_credit": "The shared opening quantifiers are due to Ballantine, Beck, Merca, and Sagan. This target applies them to the third equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Weight zero gives only the empty list, including with zero fuel. Zero fuel at positive remaining weight gives an empty set of completions.",
+      "clause": "ordinary-partitions",
+      "conclusion": "Every output sums to the requested weight and is weakly decreasing. Every partition has such an ordering and is produced within the available fuel.",
+      "definitions": "Each step chooses a positive part bounded by the remaining weight and previous part. The multiset representation identifies the resulting partition by its parts.",
+      "dependencies": "The recursion reduces the remaining weight by a positive choice. Natural subtraction is exact here because that choice is bounded by the remaining weight.",
+      "hypotheses": "Starting with fuel and upper bound equal to the weight allows every positive part and every possible number of parts.",
+      "nonvacuity": "Positive weight three has representatives consisting of three, of two and one, and of three ones.",
+      "quantifiers": "The enumeration represents the finite set of all partitions of each nonnegative weight used by either side.",
+      "scope_and_credit": "Section One defines ordinary partitions as weakly decreasing positive parts and uses their full set in the conjectured identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For weights smaller than the degree, every partition fails the length guard. When the length equals the degree, selecting all positions produces one part.",
+      "clause": "symmetric-image",
+      "conclusion": "The finite-set image contains each distinct multiset of product parts once, including when multiple source partitions map to it.",
+      "definitions": "The list recursion splits position selections into those that include the head and those that omit it. Equal products survive as repeated parts of the multiset.",
+      "dependencies": "The list recurrence uses the singleton product one for the empty selection, and the empty list of products when a positive selection has no positions left.",
+      "hypotheses": "The filter imposes the source length restriction before applying the products map. The positive parts of each input give positive product values.",
+      "nonvacuity": "With degree two, the partition of five into three and two gives the one-part image whose part is six.",
+      "quantifiers": "For every weight and fixed degree the image is taken over all source partitions with at least that many positions.",
+      "scope_and_credit": "The paper credits Ballantine, Beck, and Merca with the underlying map, and the four authors use its full image set in this equation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At starting weight zero the ordinary window includes the empty partition and the partition with a single part one. Both image endpoint sets are empty for degree at least two.",
+      "clause": "endpoint-unions",
+      "conclusion": "A partition present in both endpoint images contributes once at each endpoint and distinct images at one endpoint are each counted once there.",
+      "definitions": "The sum of the multiplicity totals over the two sets computes the multiplicity over their endpoint-tagged disjoint union.",
+      "dependencies": "The generic window function takes a family of finite sets and uses the same part count at both endpoints before adding the totals.",
+      "hypotheses": "Both endpoints are nonnegative and the upper endpoint is exactly one greater than the lower endpoint.",
+      "nonvacuity": "For starting weight four and degree two, the upper endpoint weight five supplies an image part equal to six.",
+      "quantifiers": "For each current starting weight the two sets are formed at that weight and at its immediate successor.",
+      "scope_and_credit": "Section Five defines both interval operators by disjoint union. The third equality uses the second operand weight one greater than the first.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty partition contributes zero for every positive part value. An empty set of partitions gives the zero sum.",
+      "clause": "part-multiplicities",
+      "conclusion": "Occurrences inside one partition retain their multiplicities, and the count is added over each member of the finite partition set.",
+      "definitions": "A multiset count records all occurrences of the specified part in an individual partition. The finite-set sum aggregates those counts as integers.",
+      "dependencies": "Multiset count provides the local multiplicity and conversion to integers supplies suitable inputs for signed forward differences.",
+      "hypotheses": "The selected part values in the target are three and six, so both lie in the positive part domain of the source definition.",
+      "nonvacuity": "The ordinary partition with parts three and three contributes two to the multiplicity of three at weight six.",
+      "quantifiers": "The paper defines a multiplicity for a positive part value in any partition and extends it to every finite set of partitions.",
+      "scope_and_credit": "Section One defines the sum of multiplicities over a finite set. This is the multiplicity convention in the third displayed equality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The difference at zero only uses nonnegative indices. At degree two the required order is one and the recurrence reduces to a single next-minus-current subtraction.",
+      "clause": "forward-difference",
+      "conclusion": "The sign is the next sequence value minus the current one, and iteration yields the prescribed order of the forward difference.",
+      "definitions": "The order-zero operator returns the current sequence value. A successor order subtracts the current lower-order value from the next one.",
+      "dependencies": "The recurrence decreases its order and operates on integer outputs, so subtraction can retain negative values at intermediate steps.",
+      "hypotheses": "While the starting weight shifts between evaluations, the image degree and the part value remain fixed for the entire difference.",
+      "nonvacuity": "The adjacent windows starting at three and four differ for degree two because weight five has an image containing the part six.",
+      "quantifiers": "The recurrence applies to every natural index of the integer-valued window sequence and to every natural iteration count.",
+      "scope_and_credit": "Section Two fixes the weight index and the sign of the operator used later in the third equality of Conjecture Eighteen.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At starting weights zero through two, all accessed image weights are at most the degree plus two. A product of six needs selected parts of sum at least the degree plus three. Both ordinary counts are zero there.",
+      "clause": "third-equality",
+      "conclusion": "The order one less than the degree acts on the whole two-endpoint image count sequence. The resulting integer equals the sum of the right-hand counts of three and six.",
+      "definitions": "The left function counts parts equal to six in the disjoint union of two image sets. The right uses ordinary partitions at the first weight and over the same two weights.",
+      "dependencies": "The equality depends on the enumerated partitions, the distinct image sets, multiplicity sums, the endpoint construction, and the signed difference recurrence.",
+      "hypotheses": "Only the stated nonnegative weight and degree bound are needed for the identity. The last equality's restriction on its part parameter does not enter.",
+      "nonvacuity": "At starting weight three and degree two, the left side equals one from the weight-five image of the partition into three and two. The ordinary multiplicity of three also equals one.",
+      "quantifiers": "The identity is required for every nonnegative starting weight and every degree at least two, with the degree fixed within each difference.",
+      "scope_and_credit": "The third equality is a separate displayed conjectural identity of Ballantine, Beck, Merca, and Sagan at the fixed version of their paper.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e422d9fbfb36b45669be8e9caae2a70484fa77f6d169ce094e70c4d06bb6d70d",
+  "repository": "lean4human/L4H-20261213-093904-E946-ElementarySymmetricPartitionImageMultiplicitySixDifference",
+  "reviewer_operation": "site-review-PJgzIKemGRf7HwTY-0jX1yIVbc3VxKsOy7BQRButMn4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The third displayed equality in the original Conjecture Eighteen has a complete common prefix specifying all nonnegative starting weights and all degrees at least two. The anchored clauses cover this prefix, ordinary partitions including the empty partition, the length restriction, position products, set images, endpoint-tagged windows, part multiplicities, the forward difference and the complete equality. The six displays are individually stated. The prime-or-one qualification explicitly applies to the last display, and the preceding conjecture concerns counts of regular image partitions.",
+  "source_digest": "798cc5c5492f3fdb9c90030ea1382a5084e23ec9d6aa14c290056e0960626818",
+  "target_id": "proposition"
+}
