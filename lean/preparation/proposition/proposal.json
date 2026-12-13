@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ and $k$ be integers with $n\\ge 0$ and $k\\ge 2$.",
+      "id": "domain",
+      "lean_fragment": "∀ (n k : ℕ), 2 ≤ k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each nonnegative integer $t$, let $\\mathcal{P}(t)$ be the set of integer partitions of $t$ into positive parts, including the empty partition at $t=0$.",
+      "id": "ordinary-partitions",
+      "lean_fragment": "def ballantinePartitionLists : ℕ → ℕ → ℕ → Finset (List ℕ)\n  | 0, weight, _ => if weight = 0 then {[]} else ∅\n  | fuel + 1, weight, maxPart =>\n      if weight = 0 then {[]}\n      else\n        (Finset.Icc 1 (min weight maxPart)).biUnion fun part =>\n          (ballantinePartitionLists fuel (weight - part) part).image (List.cons part)\n\ndef ballantinePartitionSet (n : ℕ) : Finset (Multiset ℕ) :=\n  (ballantinePartitionLists n n n).image (fun parts => (parts : Multiset ℕ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal{P}_k(t)$ consist of those with at least $k$ parts. For $\\lambda\\in\\mathcal{P}_k(t)$, form a partition $\\operatorname{pre}_k(\\lambda)$ whose parts are all products $\\lambda_{i_1}\\cdots\\lambda_{i_k}$ with $1\\le i_1<\\cdots<i_k\\le \\ell(\\lambda)$, where $\\ell(\\lambda)$ is the number of parts. Each choice of positions contributes one part. Let $\\mathrm{ImP}_k(t)=\\{\\operatorname{pre}_k(\\lambda):\\lambda\\in\\mathcal{P}_k(t)\\}$ be the set of distinct resulting partitions.",
+      "id": "symmetric-image",
+      "lean_fragment": "def ballantineProducts : List ℕ → ℕ → List ℕ\n  | _, 0 => [1]\n  | [], _ + 1 => []\n  | part :: parts, k + 1 =>\n      ((ballantineProducts parts k).map fun product => part * product) ++\n        ballantineProducts parts (k + 1)\n\n-- Multisets identify image partitions by their parts with multiplicities.\ndef ballantineSymmetricImage (k n : ℕ) : Finset (Multiset ℕ) :=\n  ((ballantinePartitionLists n n n).filter (fun parts => k ≤ parts.length)).image\n    (fun parts => (ballantineProducts parts k : Multiset ℕ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\mathcal{P}[n,n+1]=\\mathcal{P}(n)\\sqcup\\mathcal{P}(n+1)$ and $\\mathrm{ImP}_k[n,n+1]=\\mathrm{ImP}_k(n)\\sqcup\\mathrm{ImP}_k(n+1)$, where $\\sqcup$ denotes disjoint union, with each term retaining its endpoint label.",
+      "id": "endpoint-unions",
+      "lean_fragment": "def ballantineWindowMultiplicity (part : ℕ) (family : ℕ → Finset (Multiset ℕ))\n    (n : ℕ) : ℤ :=\n  ballantineMultiplicity part (family n) + ballantineMultiplicity part (family (n + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $i$ and a finite collection $S$ of partitions, let $m_i(S)=\\sum_{\\mu\\in S}m_i(\\mu)$, where $m_i(\\mu)$ counts occurrences of the part $i$ in $\\mu$.",
+      "id": "part-multiplicities",
+      "lean_fragment": "def ballantineMultiplicity (part : ℕ) (partitions : Finset (Multiset ℕ)) : ℤ :=\n  partitions.sum (fun parts => (Multiset.count part parts : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an integer-valued sequence $f$, define $(\\Delta f)(t)=f(t+1)-f(t)$ and denote $r$ iterations by $\\Delta^r$.",
+      "id": "forward-difference",
+      "lean_fragment": "def ballantineForwardDifference : ℕ → (ℕ → ℤ) → ℕ → ℤ\n  | 0, values, n => values n\n  | order + 1, values, n =>\n      ballantineForwardDifference order values (n + 1) -\n        ballantineForwardDifference order values n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjectured equality is\n$$\n\\left(\\Delta^{k-1}\\bigl(t\\mapsto m_6(\\mathrm{ImP}_k[t,t+1])\\bigr)\\right)(n)\n= m_3(\\mathcal{P}(n)) + m_6(\\mathcal{P}[n,n+1]).\n$$",
+      "id": "third-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ), 2 ≤ k →\n    ballantineForwardDifference (k - 1)\n      (ballantineWindowMultiplicity 6 (ballantineSymmetricImage k)) n =\n        ballantineMultiplicity 3 (ballantinePartitionSet n) +\n          ballantineWindowMultiplicity 6 ballantinePartitionSet n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-42b4bf30ceee3a09c2d7b83a74a61773944f8770",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement counts distinct elementary symmetric image partitions at each weight, preserves the multiplicity of their parts, and adds the two endpoint counts before taking forward differences.",
+      "credit": "Cristina Ballantine, George Beck, Mircea Merca, and Bruce E. Sagan proposed this equality in the third version of Elementary symmetric partitions. Ballantine, Beck, and Merca introduced the underlying map in earlier work on partitions and elementary symmetric polynomials.",
+      "motivation": "Counting the parts equal to six across two consecutive weights gives a sequence for each degree. The conjecture predicts that the forward difference of the prescribed order is determined entirely by multiplicities in ordinary partitions.",
+      "statement": "For each nonnegative integer $t$, let $\\mathcal{P}(t)$ be the set of integer partitions of $t$ into positive parts, including the empty partition at $t=0$. Let $\\mathcal{P}_k(t)$ consist of those with at least $k$ parts. For $\\lambda\\in\\mathcal{P}_k(t)$, form a partition $\\operatorname{pre}_k(\\lambda)$ whose parts are all products $\\lambda_{i_1}\\cdots\\lambda_{i_k}$ with $1\\le i_1<\\cdots<i_k\\le \\ell(\\lambda)$, where $\\ell(\\lambda)$ is the number of parts. Each choice of positions contributes one part. Let $\\mathrm{ImP}_k(t)=\\{\\operatorname{pre}_k(\\lambda):\\lambda\\in\\mathcal{P}_k(t)\\}$ be the set of distinct resulting partitions.\n\nWrite $\\mathcal{P}[n,n+1]=\\mathcal{P}(n)\\sqcup\\mathcal{P}(n+1)$ and $\\mathrm{ImP}_k[n,n+1]=\\mathrm{ImP}_k(n)\\sqcup\\mathrm{ImP}_k(n+1)$, where $\\sqcup$ denotes disjoint union, with each term retaining its endpoint label. For a positive integer $i$ and a finite collection $S$ of partitions, let $m_i(S)=\\sum_{\\mu\\in S}m_i(\\mu)$, where $m_i(\\mu)$ counts occurrences of the part $i$ in $\\mu$. For an integer-valued sequence $f$, define $(\\Delta f)(t)=f(t+1)-f(t)$ and denote $r$ iterations by $\\Delta^r$.\n\nThe conjectured equality is\n$$\n\\left(\\Delta^{k-1}\\bigl(t\\mapsto m_6(\\mathrm{ImP}_k[t,t+1])\\bigr)\\right)(n)\n= m_3(\\mathcal{P}(n)) + m_6(\\mathcal{P}[n,n+1]).\n$$",
+      "title": "Forward differences for parts equal to six in elementary symmetric partition images"
+    },
+    "zh": {
+      "contribution": "形式化在每个重量上取互异的初等对称分拆像，保留各像中的部件重数，将两个端点的计数相加后再取前向差分。",
+      "credit": "克里斯蒂娜·巴兰坦、乔治·贝克、米尔恰·梅尔恰和布鲁斯·E·萨根在《初等对称分拆》第三版中提出这个等式。巴兰坦、贝克和梅尔恰在此前关于分拆与初等对称多项式的研究中引入了所用的映射。",
+      "motivation": "固定初等对称多项式的次数后，对相邻两个重量的分拆像统计数值为六的部件，得到随起始重量变化的数列。猜想指出，取规定阶数的前向差分后，所得数值完全由普通整数分拆的部件重数决定。",
+      "statement": "对每个非负整数 $t$，记 $\\mathcal{P}(t)$ 为 $t$ 的整数分拆集合，各部件均为正整数，且 $t=0$ 时包含空分拆。记 $\\mathcal{P}_k(t)$ 为其中至少有 $k$ 个部件的分拆集合。给定 $\\lambda\\in\\mathcal{P}_k(t)$，令 $\\ell(\\lambda)$ 为其部件数。对每组下标 $1\\le i_1<\\cdots<i_k\\le \\ell(\\lambda)$，取乘积 $\\lambda_{i_1}\\cdots\\lambda_{i_k}$ 作为新分拆 $\\operatorname{pre}_k(\\lambda)$ 的一个部件。记 $\\mathrm{ImP}_k(t)=\\{\\operatorname{pre}_k(\\lambda):\\lambda\\in\\mathcal{P}_k(t)\\}$ 为所得分拆的集合。\n\n记 $\\mathcal{P}[n,n+1]=\\mathcal{P}(n)\\sqcup\\mathcal{P}(n+1)$ 和 $\\mathrm{ImP}_k[n,n+1]=\\mathrm{ImP}_k(n)\\sqcup\\mathrm{ImP}_k(n+1)$，其中 $\\sqcup$ 表示不交并，各项保留其端点标记。对正整数 $i$ 和分拆的有限族 $S$，令 $m_i(S)=\\sum_{\\mu\\in S}m_i(\\mu)$，其中 $m_i(\\mu)$ 是数值为 $i$ 的部件在 $\\mu$ 中出现的次数。对整数值数列 $f$，定义前向差分 $(\\Delta f)(t)=f(t+1)-f(t)$，并用 $\\Delta^r$ 表示迭代 $r$ 次。\n\n猜想等式为\n$$\n\\left(\\Delta^{k-1}\\bigl(t\\mapsto m_6(\\mathrm{ImP}_k[t,t+1])\\bigr)\\right)(n)\n= m_3(\\mathcal{P}(n)) + m_6(\\mathcal{P}[n,n+1]).\n$$",
+      "title": "初等对称分拆像中数值为六的部件的前向差分"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-093904-E946-ElementarySymmetricPartitionImageMultiplicitySixDifference",
+  "review_scope": {
+    "boundary_cases": "Weight zero has one ordinary partition, the empty partition. Images at weights below the degree are empty. For starting weights zero through two the difference accesses weights at most the degree plus two, below the minimum weight required for a product of six. The right-hand counts also vanish throughout this range.",
+    "correspondence": {
+      "conclusion": "Take the forward difference of order one less than the fixed degree on the sequence of image multiplicities of six. The right side adds the ordinary multiplicity of three at the first weight and the ordinary multiplicity of six over both weights.",
+      "correspondence": "The finite sets implement the paper's partition sets and image sets, the sum at consecutive endpoints implements disjoint union for multiplicities, and the integer recurrence takes the next value minus the current value in the weight variable.",
+      "definitions": "The target implements partitions as multisets of positive parts, elementary symmetric images as sets at each weight, multiplicities as sums of counts, and consecutive windows as sums over endpoint-labelled collections.",
+      "hypotheses": "The paper permits every nonnegative starting weight and every degree at least two. The natural-number binders and the lower bound on the degree impose exactly this domain.",
+      "reviewer": "site-review-PJgzIKemGRf7HwTY-0jX1yIVbc3VxKsOy7BQRButMn4",
+      "scope": "The target formalizes the original authors' single displayed third equality for every admissible weight and degree. The final prime-or-one restriction in the conjecture belongs to its sixth equality.",
+      "source_statement": "Section Five of the fixed arXiv version, Conjecture Eighteen, displays the multiplicity-six identity over two consecutive weights as its third equality."
+    },
+    "dependencies": "The definitions use Mathlib finite sets, lists, multisets, sums, and integer arithmetic. The target treats image membership by set semantics and assumes no injectivity result or other equality from the paper.",
+    "domains": "The starting weight, degree, parts, and difference order use natural numbers. Part selection starts at one, and counts and differences use integers so subtraction has its signed meaning.",
+    "nonvacuity": "The domain includes degree two and starting weight three. The window at three has no product equal to six, and the shifted window gets one from the partition of five into three and two. The ordinary partition of three with a single part gives one on the right.",
+    "preparer": "site-publication-42b4bf30ceee3a09c2d7b83a74a61773944f8770",
+    "reviewer": "site-review-PJgzIKemGRf7HwTY-0jX1yIVbc3VxKsOy7BQRButMn4",
+    "source_sha256": "798cc5c5492f3fdb9c90030ea1382a5084e23ec9d6aa14c290056e0960626818",
+    "target_digest": "8717bc6d692b00300ca4c56b064a7c441ce3fc52f7827d61eab55b4748838123"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Cristina Ballantine",
+      "George Beck",
+      "Mircea Merca",
+      "Bruce E. Sagan"
+    ],
+    "locator": "Section Five, Conjecture Eighteen, third equality",
+    "path": "README.md",
+    "prior_credit": "Ballantine, Beck, Merca, and Sagan stated this equality in the cited version of Elementary symmetric partitions. The elementary symmetric partition map was introduced by Ballantine, Beck, and Merca.",
+    "revision": "42b4bf30ceee3a09c2d7b83a74a61773944f8770",
+    "sha256": "798cc5c5492f3fdb9c90030ea1382a5084e23ec9d6aa14c290056e0960626818"
+  },
+  "source_digest": "798cc5c5492f3fdb9c90030ea1382a5084e23ec9d6aa14c290056e0960626818",
+  "sources": {
+    "README.md": {
+      "sha256": "798cc5c5492f3fdb9c90030ea1382a5084e23ec9d6aa14c290056e0960626818"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- The fuel bounds the number of remaining parts. Each choice decreases the weight.\ndef ballantinePartitionLists : ℕ → ℕ → ℕ → Finset (List ℕ)\n  | 0, weight, _ => if weight = 0 then {[]} else ∅\n  | fuel + 1, weight, maxPart =>\n      if weight = 0 then {[]}\n      else\n        (Finset.Icc 1 (min weight maxPart)).biUnion fun part =>\n          (ballantinePartitionLists fuel (weight - part) part).image (List.cons part)\n\ndef ballantinePartitionSet (n : ℕ) : Finset (Multiset ℕ) :=\n  (ballantinePartitionLists n n n).image (fun parts => (parts : Multiset ℕ))\n\n-- Each selection of positions contributes one product, including repeated values.\ndef ballantineProducts : List ℕ → ℕ → List ℕ\n  | _, 0 => [1]\n  | [], _ + 1 => []\n  | part :: parts, k + 1 =>\n      ((ballantineProducts parts k).map fun product => part * product) ++\n        ballantineProducts parts (k + 1)\n\n-- Multisets identify image partitions by their parts with multiplicities.\ndef ballantineSymmetricImage (k n : ℕ) : Finset (Multiset ℕ) :=\n  ((ballantinePartitionLists n n n).filter (fun parts => k ≤ parts.length)).image\n    (fun parts => (ballantineProducts parts k : Multiset ℕ))\n\ndef ballantineMultiplicity (part : ℕ) (partitions : Finset (Multiset ℕ)) : ℤ :=\n  partitions.sum (fun parts => (Multiset.count part parts : ℤ))\n\n-- The disjoint union contributes the multiplicities from both endpoints.\ndef ballantineWindowMultiplicity (part : ℕ) (family : ℕ → Finset (Multiset ℕ))\n    (n : ℕ) : ℤ :=\n  ballantineMultiplicity part (family n) + ballantineMultiplicity part (family (n + 1))\n\ndef ballantineForwardDifference : ℕ → (ℕ → ℤ) → ℕ → ℤ\n  | 0, values, n => values n\n  | order + 1, values, n =>\n      ballantineForwardDifference order values (n + 1) -\n        ballantineForwardDifference order values n\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n k : ℕ), 2 ≤ k →\n    ballantineForwardDifference (k - 1)\n      (ballantineWindowMultiplicity 6 (ballantineSymmetricImage k)) n =\n        ballantineMultiplicity 3 (ballantinePartitionSet n) +\n          ballantineWindowMultiplicity 6 ballantinePartitionSet n\n",
+    "state": "preparing",
+    "target_digest": "8717bc6d692b00300ca4c56b064a7c441ce3fc52f7827d61eab55b4748838123"
+  },
+  "target_id": "proposition"
+}
